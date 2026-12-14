@@ -232,14 +232,12 @@ function hud(){
   const seconds=state.seconds;
   const timeText=seconds===null?'—':formatSeconds(seconds);
   const lastTen=isMatch && !state.finished && seconds>=1 && seconds<=10;
-  const finalSeconds=lastTen && playerPage && !!own && !duelToken;
+  const classroomPlayer=playerPage && !!own && !duelToken;
   $('count').textContent=players.filter(p=>p.team!==0).length+' / '+limit;
   $('stage-name').textContent=isDuel?'3v3 决斗':(modes[state.mode]?.[0]||'擂台');
   $('clock').textContent=timeText;
-  $('round-timer').classList.toggle('timer-final',finalSeconds);
-  const matchCaption=state.finished?'本轮已结束':(finalSeconds?'最后 10 秒':'本轮剩余');
-  $('timer-caption').textContent=isMatch?matchCaption:(isDuel?'回合制 · 先胜 4 回合':'课堂练习');
-  const showArenaCountdown=lastTen && (finalSeconds || teacher || brawlScreen);
+  $('timer-caption').textContent=isMatch?'对局剩余时间':(isDuel?'回合制 · 先胜 4 回合':'课堂练习');
+  const showArenaCountdown=lastTen && (classroomPlayer || teacher || brawlScreen);
   $('arena-countdown').hidden=!showArenaCountdown;
   if(showArenaCountdown){
     const remaining=$('arena-seconds');

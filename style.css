@@ -9,7 +9,6 @@ button.accent{background:var(--cyan);color:#08202b;border-color:transparent;font
 .nameplate{border-left:4px solid var(--amber);padding-left:12px}.nameplate p{color:#aabdd1;font-size:14px;margin-top:1px}
 .room-count,.timer,.ranking{display:grid;line-height:1.2;align-content:center;gap:5px}.room-count strong{font:800 23px/1.06 system-ui,sans-serif;color:var(--cyan);white-space:nowrap}
 .timer{text-align:center}.timer strong{font:800 clamp(27px,3vw,43px)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.timer-final #clock,.timer-final #timer-caption{color:#ffc571}
 .ranking ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0}.rank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 7px;background:#19263b;min-height:29px}.rank .rank-name{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.rank-num,.rank strong{color:var(--role-color,var(--cyan));font:700 15px/1 system-ui,sans-serif}.rank-empty{grid-column:1/-1}
 .field{position:relative;background:#191d27;width:100%;height:min(calc(100svh - 88px),50.375vw);min-height:260px;overflow:hidden}
 .arena-countdown{position:absolute;z-index:2;top:clamp(8px,2vw,24px);left:50%;transform:translateX(-50%);min-width:clamp(84px,13vw,160px);padding:6px 15px 9px;border:1px solid #d9a35c;border-radius:10px;background:#101827f0;color:#ffc571;text-align:center;line-height:1.1;box-shadow:0 4px 18px #0008;pointer-events:none}
