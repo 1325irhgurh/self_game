@@ -13,15 +13,15 @@
 <header class="hud">
   <div class="nameplate"><h1 id="arena-title">局域网擂台</h1><p id="stage-name">等待连接</p></div>
   <div class="room-count"><span>同场在线</span><strong id="count">—</strong></div>
-  <div id="round-timer" class="timer"><span id="timer-caption">本轮剩余</span><strong id="clock">—</strong></div>
+  <div id="round-timer" class="timer"><span id="timer-caption">对局剩余时间</span><strong id="clock">—</strong></div>
   <div class="ranking"><span id="rank-caption">本轮积分前三</span><ol id="ranking"></ol></div>
 </header>
 <main>
   <section id="field" class="field" aria-label="同场擂台">
     <canvas id="world" width="1600" height="806" aria-label="俯视擂台，角色、血条与近身对战"></canvas>
     <div id="arena-countdown" class="arena-countdown" role="timer" aria-labelledby="arena-countdown-label" hidden>
-      <span id="arena-countdown-label" class="arena-countdown-label">本局剩余</span>
-      <div><strong id="arena-seconds"></strong><span id="arena-countdown-unit" hidden> 秒</span></div>
+      <span id="arena-countdown-label" class="arena-countdown-label">最后 10 秒</span>
+      <div><strong id="arena-seconds"></strong> 秒</div>
     </div>
     <div id="touch" class="touch" aria-label="触屏操作：左侧摇杆移动，右侧攻击、闪避与技能">
       <div id="touch-stick" class="touch-stick"><span id="touch-knob"></span></div>

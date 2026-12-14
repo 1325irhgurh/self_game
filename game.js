@@ -233,25 +233,15 @@ function hud(){
   const timeText=seconds===null?'—':formatSeconds(seconds);
   const lastTen=isMatch && !state.finished && seconds>=1 && seconds<=10;
   const classroomPlayer=playerPage && !!own && !duelToken;
-  const finalSeconds=lastTen && classroomPlayer;
   $('count').textContent=players.filter(p=>p.team!==0).length+' / '+limit;
   $('stage-name').textContent=isDuel?'3v3 决斗':(modes[state.mode]?.[0]||'擂台');
   $('clock').textContent=timeText;
-  $('round-timer').classList.toggle('timer-final',finalSeconds);
-  const matchCaption=state.finished?'本轮已结束':(finalSeconds?'最后 10 秒':'本轮剩余');
-  $('timer-caption').textContent=isMatch?matchCaption:(isDuel?'回合制 · 先胜 4 回合':'课堂练习');
-  const countdown=$('arena-countdown');
-  const showArenaCountdown=isMatch && Number.isInteger(seconds) && (classroomPlayer || teacher || brawlScreen);
-  countdown.hidden=!showArenaCountdown;
+  $('timer-caption').textContent=isMatch?'对局剩余时间':(isDuel?'回合制 · 先胜 4 回合':'课堂练习');
+  const showArenaCountdown=lastTen && (classroomPlayer || teacher || brawlScreen);
+  $('arena-countdown').hidden=!showArenaCountdown;
   if(showArenaCountdown){
-    countdown.classList.toggle('ending',lastTen);
-    const heading=$('arena-countdown-label');
-    const headingText=state.finished?'本局结束':(lastTen?'最后 10 秒':'本局剩余');
-    if(heading.textContent!==headingText)heading.textContent=headingText;
     const remaining=$('arena-seconds');
-    const display=lastTen?String(seconds):timeText;
-    if(remaining.textContent!==display)remaining.textContent=display;
-    $('arena-countdown-unit').hidden=!lastTen;
+    if(remaining.textContent!==String(seconds))remaining.textContent=seconds;
   }
   if(teacher){
     $('brawl-clock').textContent=isMatch?timeText:'—';
